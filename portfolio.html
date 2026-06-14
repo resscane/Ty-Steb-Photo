@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Tallahassee Photography | Ty Stebenne Photography</title>
+  <meta name="description" content="View graduation, portrait, and event photography by Ty Stebenne — Tallahassee's affordable photographer for FSU, FAMU & TCC students and local families.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.tystebennephotography.com/portfolio.html">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.tystebennephotography.com/"},
+          {"@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://www.tystebennephotography.com/portfolio.html"}
+        ]
+      },
+      {
+        "@type": "ImageGallery",
+        "name": "Ty Stebenne Photography Portfolio",
+        "description": "Graduation, portrait, and event photography in Tallahassee, Florida.",
+        "url": "https://www.tystebennephotography.com/portfolio.html",
+        "author": {
+          "@type": "Person",
+          "name": "Ty Stebenne"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .filter-btn {
+      padding: 0.45rem 1.2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid rgba(194,107,58,0.25);
+      color: rgba(244,237,227,0.45);
+      background: none;
+      cursor: pointer;
+      transition: all 0.28s;
+      font-family: var(--sans);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--rust);
+      color: var(--rust-light);
+      background: rgba(194,107,58,0.07);
+    }
+
+    /* ── PHOTO GRID ── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 2rem;
+    }
+    .photo-cell {
+      position: relative;
+      overflow: hidden;
+      background: var(--charcoal);
+      cursor: pointer;
+    }
+    /* Varied aspect ratios for visual rhythm */
+    .photo-cell.tall { aspect-ratio: 3/4; }
+    .photo-cell.wide { aspect-ratio: 4/3; }
+    .photo-cell.square { aspect-ratio: 1/1; }
+    .photo-cell.span2 { grid-column: span 2; aspect-ratio: 16/9; }
+
+    /* Placeholder state — replace .photo-placeholder with <img> when adding photos */
+    .photo-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      color: rgba(244,237,227,0.12);
+      text-align: center;
+      padding: 1rem;
+      transition: all 0.3s ease;
+    }
+    .photo-cell:hover .photo-placeholder { color: rgba(194,107,58,0.35); }
+    .photo-placeholder svg { width: 36px; height: 36px; }
+    .photo-placeholder .ph-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .photo-placeholder .ph-type {
+      font-size: 0.75rem;
+      color: rgba(194,107,58,0.3);
+      font-family: var(--serif);
+      font-style: italic;
+    }
+
+    /* Real photo display — active class once images are added */
+    .photo-cell img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .photo-cell:hover img { transform: scale(1.03); }
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(14,14,14,0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.25rem;
+    }
+    .photo-cell:hover .photo-overlay { opacity: 1; }
+    .photo-caption {
+      font-size: 0.78rem;
+      color: var(--cream);
+      letter-spacing: 0.06em;
+    }
+    .photo-caption .loc {
+      font-size: 0.68rem;
+      color: var(--rust-light);
+      margin-top: 0.15rem;
+    }
+
+    .how-to-note {
+      background: var(--charcoal);
+      border-left: 3px solid var(--rust);
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      border-radius: 0;
+    }
+    .how-to-note h3 { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rust); margin-bottom: 0.5rem; }
+    .how-to-note p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .how-to-note code { background: rgba(194,107,58,0.12); color: var(--rust-light); padding: 0.1rem 0.4rem; font-family: monospace; font-size: 0.85em; }
+
+    .categories-overview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(194,107,58,0.08);
+      margin: 3rem 0 0;
+    }
+    .cat-block {
+      background: var(--charcoal);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .cat-block .cat-icon { font-size: 2rem; color: rgba(194,107,58,0.3); margin-bottom: 0.75rem; }
+    .cat-block h3 { font-family: var(--serif); font-size: 1rem; color: var(--cream); margin-bottom: 0.4rem; }
+    .cat-block p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+    @media (max-width: 900px) {
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-cell.span2 { grid-column: span 1; aspect-ratio: 1/1; }
+      .categories-overview { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .photo-grid { grid-template-columns: 1fr; }
+      .categories-overview { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">Ty Stebenne <span>Photography</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-cta">Book a Session</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menu">&#9776;</button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="inner">
+      <div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> Portfolio
+        </nav>
+        <h1>Tallahassee portraits, <em>celebrated</em></h1>
+        <p>Graduation sessions at Westcott and Cascades Park. Families at Maclay Gardens. Events all over Leon County. Every image is fully edited and delivered with care.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section">
+    <div class="inner">
+      <span class="section-label">Gallery</span>
+      <h2 class="section-heading">Recent work</h2>
+
+      <!-- Developer note block — remove when photos are added -->
+      <div class="how-to-note">
+        <h3>Adding your photos</h3>
+        <p>To add photos to this grid, replace each <code>&lt;div class="photo-placeholder"&gt;</code> block inside a <code>.photo-cell</code> with an <code>&lt;img src="images/your-photo.jpg" alt="Description"&gt;</code> tag. Each cell already has its aspect ratio set — just drop in the image and it will fill the frame. The <code>.photo-overlay</code> and <code>.photo-caption</code> divs inside each cell will show a hover caption once real images are present.</p>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar" role="tablist" aria-label="Portfolio filter">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="graduation" role="tab">Graduation</button>
+        <button class="filter-btn" data-filter="portrait" role="tab">Portraits</button>
+        <button class="filter-btn" data-filter="event" role="tab">Events</button>
+        <button class="filter-btn" data-filter="family" role="tab">Family</button>
+      </div>
+    </div>
+
+    <!-- Photo grid — full bleed -->
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 2.5rem;">
+      <div class="photo-grid">
+
+        <!-- Row 1 -->
+        <div class="photo-cell tall" data-cat="graduation">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="13" r="2" fill="currentColor"/></svg>
+            <span class="ph-label">Photo 01</span>
+            <span class="ph-type">Graduation</span>
+          </div>
+          <div class="photo-overlay"><div class="photo-caption">FSU Graduation<div class="loc">Westcott Fountain, Tallahassee</div></div></div>
+        </div>
+
+        <div class="photo-cell wide" data-cat="portrait">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="13" r="2" fill="currentColor"/></svg>
+            <span class="ph-label">Photo 02</span>
+            <span class="ph-type">Portrait</span>
+          </div>
+          <div class="photo-overlay"><div class="photo-caption">Portrait Session<div class="loc">Cascades Park, Tallahassee</div></div></div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="photo-cell span2" data-cat="event">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="13" r="2" fill="currentColor"/></svg>
+            <span class="ph-label">Photo 03</span>
+            <span class="ph-type">Event Coverage</span>
+          </div>
+          <div class="photo-overlay"><div class="photo-caption">Quinceañera Celebration<div class="loc">Tallahassee, FL</div></div></div>
+        </div>
+
+        <div class="photo-cell tall" data-cat="graduation">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="13" r="2" fill="currentColor"/></svg>
+            <span class="ph-label">Photo 04</span>
+            <span class="ph-type">Graduation</span>
+          </div>
+          <div class="photo-overlay"><div class="photo-caption">FAMU Graduation<div class="loc">FAMU Way, Tallahassee</div></div></div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="photo-cell square" data-cat="family">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="13" r="2" fill="currentColor"/></svg>
+            <span class="ph-label">Photo 05</span>
+            <span class="ph-type">Family</span>
+          </div>
+          <div class="photo-overlay"><div class="photo-caption">Family Session<div class="loc">Maclay Gardens, Tallahassee</div></div></div>
+        </div>
+
+        <div class="photo-cell wide" data-cat="portrait">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="13" r="2" fill="currentColor"/></svg>
+            <span class="ph-label">Photo 06</span>
+            <span class="ph-type">Portrait</span>
+          </div>
+          <div class="photo-overlay"><div class="photo-caption">Portrait Session<div class="loc">Lake Ella, Tallahassee</div></div></div>
+        </div>
+
+        <div class="photo-cell tall" data-cat="graduation">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="13" r="2" fill="currentColor"/></svg>
+            <span class="ph-label">Photo 07</span>
+            <span class="ph-type">Graduation</span>
+          </div>
+          <div class="photo-overlay"><div class="photo-caption">FSU Mini Session<div class="loc">Westcott Fountain</div></div></div>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="photo-cell wide" data-cat="event">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="13" r="2" fill="currentColor"/></svg>
+            <span class="ph-label">Photo 08</span>
+            <span class="ph-type">Event</span>
+          </div>
+          <div class="photo-overlay"><div class="photo-caption">Birthday Party<div class="loc">Tallahassee, FL</div></div></div>
+        </div>
+
+        <div class="photo-cell square" data-cat="portrait">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="13" r="2" fill="currentColor"/></svg>
+            <span class="ph-label">Photo 09</span>
+            <span class="ph-type">Portrait</span>
+          </div>
+          <div class="photo-overlay"><div class="photo-caption">Headshot Session<div class="loc">Railroad Square, Tallahassee</div></div></div>
+        </div>
+
+        <div class="photo-cell tall" data-cat="family">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="13" r="2" fill="currentColor"/></svg>
+            <span class="ph-label">Photo 10</span>
+            <span class="ph-type">Family</span>
+          </div>
+          <div class="photo-overlay"><div class="photo-caption">Family Portraits<div class="loc">Maclay Gardens, Tallahassee</div></div></div>
+        </div>
+
+        <div class="photo-cell wide" data-cat="graduation">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="13" r="2" fill="currentColor"/></svg>
+            <span class="ph-label">Photo 11</span>
+            <span class="ph-type">Graduation</span>
+          </div>
+          <div class="photo-overlay"><div class="photo-caption">TCC Graduation<div class="loc">Cascades Park, Tallahassee</div></div></div>
+        </div>
+
+        <div class="photo-cell square" data-cat="event">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="13" r="2" fill="currentColor"/></svg>
+            <span class="ph-label">Photo 12</span>
+            <span class="ph-type">Event</span>
+          </div>
+          <div class="photo-overlay"><div class="photo-caption">Vow Renewal<div class="loc">Tallahassee, FL</div></div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES OVERVIEW -->
+  <section class="section" style="background: var(--dark); padding-top: 2rem;">
+    <div class="inner">
+      <span class="section-label">What We Shoot</span>
+      <h2 class="section-heading">Session categories</h2>
+      <div class="categories-overview">
+        <div class="cat-block">
+          <div class="cat-icon">&#127891;</div>
+          <h3>Graduation</h3>
+          <p>FSU Westcott, FAMU Way, Cascades Park — the real Tallahassee graduation experience, from $125.</p>
+        </div>
+        <div class="cat-block">
+          <div class="cat-icon">&#9732;</div>
+          <h3>Portraits</h3>
+          <p>Individual sessions for headshots, seniors, and personal milestone portraits at $225.</p>
+        </div>
+        <div class="cat-block">
+          <div class="cat-icon">&#127881;</div>
+          <h3>Events</h3>
+          <p>Quinceañeras, birthday parties, vow renewals, and milestone celebrations from $350.</p>
+        </div>
+        <div class="cat-block">
+          <div class="cat-icon">&#128106;</div>
+          <h3>Family</h3>
+          <p>Family sessions at Maclay Gardens, Lake Ella, and throughout Leon County.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <h2>Let's make something worth keeping</h2>
+    <p>Book your Tallahassee session today. Portraits from $125, student discounts for FSU, FAMU, and TCC.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-fill">Book a Session</a>
+      <a href="packages.html" class="btn">See Pricing</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Ty Stebenne Photography</div>
+        <p>Warm, professional photography that makes every client feel celebrated — at a price that doesn't make them feel stressed. Serving Tallahassee, FL and Leon County.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="packages.html">Graduation Photos</a></li>
+          <li><a href="packages.html">Portrait Sessions</a></li>
+          <li><a href="packages.html">Event Coverage</a></li>
+          <li><a href="packages.html">Ceremony Packages</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="about.html">About Ty</a></li>
+          <li><a href="contact.html">Book Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+18505550174">(850) 555-0174</a></li>
+          <li><a href="mailto:ty@tystebennephotography.com">ty@tystebennephotography.com</a></li>
+          <li><span>Tallahassee, FL 32301</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Ty Stebenne Photography &mdash; Tallahassee, FL. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple filter — works without a framework
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const photoCells = document.querySelectorAll('.photo-cell');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected','true');
+        const f = btn.dataset.filter;
+        photoCells.forEach(cell => {
+          if (f === 'all' || cell.dataset.cat === f) {
+            cell.style.display = '';
+          } else {
+            cell.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

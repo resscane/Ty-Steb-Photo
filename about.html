@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Ty Stebenne | Tallahassee Photographer</title>
+  <meta name="description" content="Meet Ty Stebenne — Tallahassee photographer specializing in graduation portraits, events & family sessions. Personal service, fast turnaround, honest pricing.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.tystebennephotography.com/about.html">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.tystebennephotography.com/"},
+          {"@type": "ListItem", "position": 2, "name": "About", "item": "https://www.tystebennephotography.com/about.html"}
+        ]
+      },
+      {
+        "@type": "Person",
+        "name": "Ty Stebenne",
+        "jobTitle": "Photographer",
+        "worksFor": {
+          "@type": "LocalBusiness",
+          "name": "Ty Stebenne Photography",
+          "@id": "https://www.tystebennephotography.com/#business"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tallahassee",
+          "addressRegion": "FL"
+        },
+        "knowsAbout": ["Graduation Photography", "Portrait Photography", "Event Photography", "Sony Photography", "Canon Photography"]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .about-photo-block {
+      position: sticky;
+      top: 8rem;
+    }
+    .about-photo-frame {
+      background: var(--charcoal);
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-photo-frame::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(to top, rgba(14,14,14,0.5), transparent);
+    }
+    .about-photo-placeholder {
+      text-align: center;
+      color: rgba(244,237,227,0.2);
+    }
+    .about-photo-placeholder svg { width: 64px; height: 64px; opacity: 0.3; margin-bottom: 1rem; }
+    .about-photo-placeholder span { display: block; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .about-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(194,107,58,0.08);
+      margin-top: 1px;
+    }
+    .about-stat {
+      background: var(--charcoal);
+      padding: 1.25rem 1rem;
+      text-align: center;
+    }
+    .about-stat-num { font-family: var(--serif); font-size: 1.6rem; color: var(--rust-light); }
+    .about-stat-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(244,237,227,0.35); margin-top: 0.2rem; }
+    .about-text h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      color: var(--cream);
+      font-weight: 400;
+      margin-bottom: 1.25rem;
+      line-height: 1.3;
+    }
+    .about-text p {
+      font-size: 0.97rem;
+      color: var(--muted);
+      line-height: 1.78;
+      margin-bottom: 1.25rem;
+    }
+    .about-text p strong { color: var(--cream); font-weight: 500; }
+    .divider-rule {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      margin: 2.5rem 0;
+    }
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .gear-item {
+      background: var(--charcoal);
+      padding: 1rem 1.25rem;
+      border-left: 2px solid rgba(194,107,58,0.25);
+    }
+    .gear-item h4 { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rust); margin-bottom: 0.4rem; }
+    .gear-item p { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+    .workflow-steps { margin-top: 2rem; }
+    .workflow-step {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      align-items: start;
+    }
+    .step-num {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      color: rgba(194,107,58,0.2);
+      line-height: 1;
+      flex-shrink: 0;
+      min-width: 2rem;
+    }
+    .step-body h4 { font-size: 0.88rem; color: var(--cream); margin-bottom: 0.3rem; }
+    .step-body p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .value-card {
+      background: var(--charcoal);
+      padding: 1.75rem;
+      border-top: 2px solid rgba(194,107,58,0.2);
+    }
+    .value-card h3 { font-family: var(--serif); font-size: 1rem; color: var(--cream); margin-bottom: 0.5rem; }
+    .value-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.65; }
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-photo-block { position: static; }
+      .gear-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .gear-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .about-stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">Ty Stebenne <span>Photography</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html" class="nav-cta">Book a Session</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menu">&#9776;</button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="inner">
+      <div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> About
+        </nav>
+        <h1>Photography that feels like it was <em>made for you</em></h1>
+        <p>Every client works directly with Ty. No assistants. No shortcuts. Just honest photography at a price that makes sense in Tallahassee.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN ABOUT -->
+  <section class="section">
+    <div class="inner">
+      <div class="about-grid">
+        <div class="about-photo-block">
+          <div class="about-photo-frame">
+            <div class="about-photo-placeholder">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="32" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 52c0-11.046 8.954-20 20-20s20 8.954 20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>Photo of Ty</span>
+            </div>
+          </div>
+          <div class="about-stat-row">
+            <div class="about-stat">
+              <div class="about-stat-num">$125</div>
+              <div class="about-stat-label">Starting price</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-num">5–7</div>
+              <div class="about-stat-label">Day delivery</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-num">10%</div>
+              <div class="about-stat-label">Student discount</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <h2>The photographer who shows up like they care — because they do</h2>
+          <p>Photography has a reputation for being expensive, distant, and a little intimidating. You show up, the photographer barely looks at you, you get a link two months later. That's not what Ty Stebenne Photography is.</p>
+          <p>Ty started this business in Tallahassee with a specific belief: <strong>warm, professional photography that makes every client feel celebrated — at a price that doesn't make them feel stressed.</strong> That sentence is the whole mission. Everything else flows from it.</p>
+          <p>Whether you're an FSU grad walking across the Westcott Fountain stage for the last time, a FAMU family who has been planning this moment for years, or someone who just wants a birthday party captured beautifully — you deserve a photographer who actually pays attention to you.</p>
+
+          <hr class="divider-rule">
+
+          <h2>What sets this apart in Tallahassee</h2>
+          <p><strong>Honest pricing.</strong> Packages start at $125 and are priced 10–15% below the Tallahassee market average. That's not a discount-bin operation — it's a deliberate choice to make great photography accessible to the students, young families, and first-time clients who deserve it most.</p>
+          <p><strong>Personal attention.</strong> Every single booking is handled directly by Ty. You'll get real guidance on what to wear, where to stand, and how to feel comfortable in front of a camera — not a junior shooter you've never met.</p>
+          <p><strong>Fast turnaround.</strong> Galleries are delivered within 5 to 7 business days. If you need your photos sooner, 48-hour rush delivery is available for $75. You won't be waiting six weeks to share your graduation photos with family.</p>
+
+          <hr class="divider-rule">
+
+          <h2>The equipment behind the images</h2>
+          <p>Professional results require professional tools. Ty shoots on full-frame Sony and Canon mirrorless systems, chosen for their exceptional low-light capability and color accuracy — which matters whether you're at golden hour in Cascades Park or inside a reception hall.</p>
+          <div class="gear-grid">
+            <div class="gear-item">
+              <h4>Primary Bodies</h4>
+              <p>Sony A7 series / Canon R series full-frame mirrorless</p>
+            </div>
+            <div class="gear-item">
+              <h4>Lenses</h4>
+              <p>50mm f/1.8, 24–70mm f/2.8, 85mm f/1.8 portrait lens</p>
+            </div>
+            <div class="gear-item">
+              <h4>Lighting</h4>
+              <p>Professional speedlights for indoor events and fill flash</p>
+            </div>
+          </div>
+
+          <hr class="divider-rule">
+
+          <h2>How a booking works</h2>
+          <div class="workflow-steps">
+            <div class="workflow-step">
+              <div class="step-num">01</div>
+              <div class="step-body">
+                <h4>Book &amp; deposit</h4>
+                <p>Fill out the booking form and pay a 25% deposit to secure your date. The balance is due at the time of your session.</p>
+              </div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">02</div>
+              <div class="step-body">
+                <h4>Digital contract</h4>
+                <p>You'll receive a simple digital contract with the session details, location, package, and policies. Sign it from your phone in under two minutes.</p>
+              </div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">03</div>
+              <div class="step-body">
+                <h4>Session prep</h4>
+                <p>Ty will reach out before your session with location tips, what-to-wear guidance, and timing recommendations for the best light.</p>
+              </div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">04</div>
+              <div class="step-body">
+                <h4>Your session</h4>
+                <p>Arrive, relax. Ty leads you through every moment and makes sure you're comfortable. Most clients say they stopped thinking about the camera after five minutes.</p>
+              </div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">05</div>
+              <div class="step-body">
+                <h4>Gallery delivery</h4>
+                <p>Within 5–7 business days you'll receive a link to your private online gallery via Pixieset or Pic-Time. Download, share, and print as many times as you'd like.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="section" style="background: var(--dark);">
+    <div class="inner">
+      <span class="section-label">Values</span>
+      <h2 class="section-heading">What this business believes</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <h3>Photography should be accessible</h3>
+          <p>Students on loan budgets, young families, first-generation graduates — they deserve beautiful photos as much as anyone. Pricing at $125 for a full session isn't charity; it's intentional.</p>
+        </div>
+        <div class="value-card">
+          <h3>Clients deserve honesty</h3>
+          <p>No hidden fees. No packages stuffed with things you don't need. No waiting two months for photos. What you see on this website is exactly what you get when you book.</p>
+        </div>
+        <div class="value-card">
+          <h3>Tallahassee is worth knowing</h3>
+          <p>The best Tallahassee photographers know the city's light, its hidden spots, its golden hours. Ty has put in that time at Cascades Park, Westcott, Maclay, and everywhere in between.</p>
+        </div>
+        <div class="value-card">
+          <h3>Every client is the main character</h3>
+          <p>You are never an afterthought. Your comfort, your vision, your milestone — that's the whole point of the session. The camera is just how we capture it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <h2>Meet Ty at your session</h2>
+    <p>Book in two minutes. A 25% deposit holds your date. The rest is just showing up and feeling celebrated.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-fill">Book a Session</a>
+      <a href="packages.html" class="btn">See Pricing</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Ty Stebenne Photography</div>
+        <p>Warm, professional photography that makes every client feel celebrated — at a price that doesn't make them feel stressed. Serving Tallahassee, FL and Leon County.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="packages.html">Graduation Photos</a></li>
+          <li><a href="packages.html">Portrait Sessions</a></li>
+          <li><a href="packages.html">Event Coverage</a></li>
+          <li><a href="packages.html">Ceremony Packages</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="about.html">About Ty</a></li>
+          <li><a href="contact.html">Book Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+18505550174">(850) 555-0174</a></li>
+          <li><a href="mailto:ty@tystebennephotography.com">ty@tystebennephotography.com</a></li>
+          <li><span>Tallahassee, FL 32301</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Ty Stebenne Photography &mdash; Tallahassee, FL. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
